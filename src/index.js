@@ -1,3 +1,5 @@
+import fs from "node:fs";
+
 const TEMPLATES = {
   node: "node_modules/\n.env\n*.log\n.DS_Store\ncoverage/\ndist/\n",
   python: "__pycache__/\n*.pyc\n.venv/\nvenv/\n.env\n*.log\n.DS_Store\n",
@@ -17,11 +19,10 @@ export function generate(stacks) {
   return out;
 }
 
-async function main(argv) {
+function main(argv) {
   const stacks = argv.filter((a) => !a.startsWith("--"));
   const out = generate(stacks.length ? stacks : ["general"]);
   if (argv.includes("--write")) {
-    const fs = (await import("node:fs")).default;
     fs.writeFileSync(".gitignore", out);
     console.log("Wrote .gitignore");
   } else {
